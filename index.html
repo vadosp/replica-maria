@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Реальный звонок · Мария</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      height: 100%;
+      background: #0d0d0f;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Контейнер 16:9 */
+    .frame {
+      position: relative;
+      width: min(96vw, calc(96vh * 16 / 9));
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Плашка с кнопкой записи в левом верхнем углу */
+    .rec-badge {
+      position: absolute;
+      top: clamp(12px, 2.4vw, 28px);
+      left: clamp(12px, 2.4vw, 28px);
+      display: flex;
+      align-items: center;
+      gap: clamp(8px, 1vw, 14px);
+      padding: clamp(8px, 1vw, 12px) clamp(12px, 1.6vw, 20px);
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 999px;
+      color: #fff;
+    }
+
+    /* Мигающая красная точка записи */
+    .rec-dot {
+      width: clamp(10px, 1.1vw, 15px);
+      height: clamp(10px, 1.1vw, 15px);
+      background: #ff2d2d;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(255, 45, 45, 0.7);
+      animation: rec-blink 1.2s infinite;
+    }
+
+    @keyframes rec-blink {
+      0%   { opacity: 1;   box-shadow: 0 0 12px 2px rgba(255, 45, 45, 0.9); }
+      50%  { opacity: 0.25; box-shadow: 0 0 0 0 rgba(255, 45, 45, 0); }
+      100% { opacity: 1;   box-shadow: 0 0 12px 2px rgba(255, 45, 45, 0.9); }
+    }
+
+    .rec-text {
+      font-size: clamp(12px, 1.25vw, 19px);
+      font-weight: 500;
+      white-space: nowrap;
+      letter-spacing: 0.2px;
+    }
+
+    .rec-text .sep {
+      opacity: 0.5;
+      margin: 0 6px;
+    }
+
+    .rec-text strong {
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <img src="maria.png" alt="Реальный звонок — голосовой AI-агент Реплики Мария">
+
+    <div class="rec-badge">
+      <span class="rec-dot"></span>
+      <span class="rec-text">Реальный звонок<span class="sep">|</span>Голосовой AI-агент «Реплики» <strong>Мария</strong></span>
+    </div>
+  </div>
+</body>
+</html>
